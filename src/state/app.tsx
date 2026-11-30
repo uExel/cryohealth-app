@@ -10,7 +10,7 @@
  * is live: no restart. Text comes from `useApp().tr(key)` (lib/strings.ts).
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { useColorScheme, View, ViewStyle } from 'react-native';
+import { Appearance, useColorScheme, View, ViewStyle } from 'react-native';
 import { Lang, Mode, NetState, ThemeName, ThemeProvider } from '../design/theme';
 import { useAuthStore } from './auth';
 import { deviceLocale, isRtl, pickInitialLang } from '../lib/i18n';
@@ -46,6 +46,12 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
   const [net, setNet] = useState<NetState>('offline');
   const [themeName, setThemeName] = useState<ThemeName | 'system'>('system');
   const [sosOpen, setSosOpen] = useState(false);
+
+  // A theme pinned in Settings also has to reach the system bars, or their icons keep the
+  // phone's colour scheme and vanish against the app (dark icons on a dark app, or the reverse).
+  useEffect(() => {
+    Appearance.setColorScheme(themeName === 'system' ? 'unspecified' : themeName);
+  }, [themeName]);
 
   useEffect(() => {
     let cancelled = false;

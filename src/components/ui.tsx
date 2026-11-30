@@ -37,10 +37,11 @@ export const BtnSecondary = ({ label, onPress, disabled, style }: BtnProps) => {
 
 /** Only SOS and call-rescue. Never delete, never a form error. */
 export const BtnDanger = ({ label, onPress, style }: BtnProps) => {
+  const t = useTheme();
   const s = useStyles();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[s.btnDanger, style]}>
-      <Phone size={16} color="#fff" strokeWidth={2.4} />
+      <Phone size={16} color={t.color.onTier} strokeWidth={2.4} />
       <Text style={s.btnDangerLabel}>{label}</Text>
     </Pressable>
   );
@@ -94,11 +95,12 @@ export const Field = ({
 };
 
 export const CheckRow = ({ label, done, onPress, first }: { label: string; done: boolean; onPress: () => void; first?: boolean }) => {
+  const t = useTheme();
   const s = useStyles();
   return (
     <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: done }} style={[s.checkRow, first && { borderTopWidth: 0 }]} onPress={onPress}>
       <View style={[s.checkbox, done && s.checkboxOn]}>
-        {done ? <Check size={17} color="#fff" strokeWidth={3} /> : null}
+        {done ? <Check size={17} color={t.color.onAccent} strokeWidth={3} /> : null}
       </View>
       <Text style={[s.body, { flex: 1 }]}>{label}</Text>
     </Pressable>

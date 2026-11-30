@@ -10,6 +10,8 @@ import {
 } from "@expo-google-fonts/archivo";
 import { NotoNastaliqUrdu_400Regular } from "@expo-google-fonts/noto-nastaliq-urdu";
 import { AppProvider, LayoutDirection, useApp } from "../state/app";
+import { statusBarStyle } from "../design/system-bars";
+import { useTheme } from "../design/theme";
 import { useAuthStore } from "../state/auth";
 import { queryClient } from "../lib/query-client";
 import { startSyncEngine } from "../lib/sync";
@@ -21,6 +23,9 @@ import {
   cacheAlertFromPush,
   refreshPushToken,
 } from "../lib/push-notifications";
+
+/** Status bar icons follow the app's own theme, which Settings can pin apart from the phone's. */
+const ThemedStatusBar = () => <StatusBar style={statusBarStyle(useTheme().isDark)} />;
 
 /** Runs once auth/theme context exist: hydrates the saved session and wires the
  *  sync engine's connectivity state into the existing sync banner (`net`). */
@@ -143,7 +148,7 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <AppProvider>
         <AppEffects />
-        <StatusBar style="auto" />
+        <ThemedStatusBar />
         {/* Urdu lays the whole tree out right-to-left, live, with no restart. */}
         <LayoutDirection>
           <Stack
