@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
+import { EnglishOnly, useContentStyles } from '../../components/english-only';
 import { ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as Crypto from 'expo-crypto';
 import { Chromed, KeyboardAvoid } from '../../components/chrome';
 import { BtnPrimary, CheckRow, Field, SectionLabel, Seg } from '../../components/ui';
-import { useStyles } from '../../design/styles';
 import { useTheme } from '../../design/theme';
 import { useApp } from '../../state/app';
 import { database } from '../../lib/db';
@@ -16,9 +16,9 @@ const PROBLEMS = ['Cough / breathing', 'Diarrhoea', 'Fever', 'Injury', 'Cold exp
 const AGE_UNITS = ['Years', 'Months'] as const;
 const OUTCOMES = ['Referred to facility', 'Treated at home', 'Follow-up in 2 days'];
 
-export default function NewCase() {
+function NewCase() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   const router = useRouter();
   const { setNet } = useApp();
   const [age, setAge] = useState('');
@@ -102,5 +102,14 @@ export default function NewCase() {
       </ScrollView>
       </KeyboardAvoid>
     </Chromed>
+  );
+}
+
+// Not translated yet: stays English and left-to-right while the app is in Urdu (see english-only.tsx).
+export default function NewCaseRoute() {
+  return (
+    <EnglishOnly>
+      <NewCase />
+    </EnglishOnly>
   );
 }

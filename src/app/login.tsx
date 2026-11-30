@@ -1,10 +1,10 @@
 import React from 'react';
+import { EnglishOnly, useContentStyles } from '../components/english-only';
 import { ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { WifiOff } from 'lucide-react-native';
 import { BareScreen, KeyboardAvoid, Logo } from '../components/chrome';
 import { BtnPrimary, BtnText, Field } from '../components/ui';
-import { useStyles } from '../design/styles';
 import { useTheme } from '../design/theme';
 import { useApp } from '../state/app';
 import { useAuthStore } from '../state/auth';
@@ -12,9 +12,9 @@ import { login } from '../lib/cryohealth-api';
 import { runSync } from '../lib/sync';
 import { ApiError } from '../lib/api-client';
 
-export default function Login() {
+function Login() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   const router = useRouter();
   const { setNet } = useApp();
   const setSession = useAuthStore((st) => st.setSession);
@@ -89,5 +89,14 @@ export default function Login() {
       </ScrollView>
       </KeyboardAvoid>
     </BareScreen>
+  );
+}
+
+// Not translated yet: stays English and left-to-right while the app is in Urdu (see english-only.tsx).
+export default function LoginRoute() {
+  return (
+    <EnglishOnly>
+      <Login />
+    </EnglishOnly>
   );
 }

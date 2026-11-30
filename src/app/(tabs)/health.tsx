@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
+import { EnglishOnly, useContentStyles } from '../../components/english-only';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Chromed, KeyboardAvoid } from '../../components/chrome';
 import { Disclaimer } from '../../components/guidance';
 import { ObservedProtocolLibrary } from '../../components/protocol-library';
 import { BtnPrimary, BtnSecondary, SectionLabel } from '../../components/ui';
-import { useStyles } from '../../design/styles';
 import { useTheme } from '../../design/theme';
 import { COMMON_COMPLAINTS } from '../../lib/mock';
 import { resolveComplaintSlug } from '../../lib/complaint-map';
 import { useApp } from '../../state/app';
 
-export default function Health() {
+function Health() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   const router = useRouter();
   const { mode } = useApp();
   const [text, setText] = useState('');
@@ -56,5 +56,14 @@ export default function Health() {
       </ScrollView>
       </KeyboardAvoid>
     </Chromed>
+  );
+}
+
+// Not translated yet: stays English and left-to-right while the app is in Urdu (see english-only.tsx).
+export default function HealthRoute() {
+  return (
+    <EnglishOnly>
+      <Health />
+    </EnglishOnly>
   );
 }

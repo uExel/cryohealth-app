@@ -1,11 +1,11 @@
 import React from "react";
+import { EnglishOnly, useContentStyles } from '../../components/english-only';
 import { ScrollView, Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import withObservables from "@nozbe/with-observables";
 import { Q } from "@nozbe/watermelondb";
 import { Chromed } from "../../components/chrome";
 import { Disclaimer, GuidanceCard, Provenance } from "../../components/guidance";
-import { useStyles } from "../../design/styles";
 import { useTheme } from "../../design/theme";
 import { useApp } from "../../state/app";
 import { database } from "../../lib/db";
@@ -17,7 +17,7 @@ import type { ApiProtocolStep } from "../../lib/api-types";
  *  screen can have (docs/ai/planning/task-5-findings.md §3). */
 function NoMatch() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   return (
     <Chromed title="Guidance" back>
       <Disclaimer />
@@ -52,7 +52,7 @@ function bodyFallbackSteps(body: string): ApiProtocolStep[] {
  *  conservative default is to show nothing rather than guess. */
 function NotYetAvailablePublic() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   return (
     <Chromed title="Guidance" back>
       <Disclaimer />
@@ -68,7 +68,7 @@ function NotYetAvailablePublic() {
 
 function GuidanceContent({ protocol }: { protocol: ProtocolModel }) {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   const { mode } = useApp();
 
   if (!protocol.steps && mode !== "chw") return <NotYetAvailablePublic />;
@@ -122,7 +122,7 @@ const ObservedProtocolLookup = withObservables(
 /** Branches on `slug` before the observable HOC -- a `Q.where('slug', '')` sentinel would
  *  conflate "no slug" with "unknown slug" and may leave the observable without a first
  *  emission (rendering nothing instead of the no-match copy). */
-export default function Guidance() {
+function Guidance() {
   const params = useLocalSearchParams<{ slug?: string | string[] }>();
   // A repeated query param (e.g. a malformed deep link) yields string[] at runtime even
   // though the type only says string -- take the first value rather than let it reach
@@ -130,4 +130,13 @@ export default function Guidance() {
   const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
   if (!slug) return <NoMatch />;
   return <ObservedProtocolLookup slug={slug} />;
+}
+
+// Not translated yet: stays English and left-to-right while the app is in Urdu (see english-only.tsx).
+export default function GuidanceRoute() {
+  return (
+    <EnglishOnly>
+      <Guidance />
+    </EnglishOnly>
+  );
 }
