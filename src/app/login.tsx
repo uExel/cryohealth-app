@@ -1,11 +1,10 @@
 import React from 'react';
-import { EnglishOnly } from '../components/english-only';
+import { EnglishOnly, useContentStyles } from '../components/english-only';
 import { ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { WifiOff } from 'lucide-react-native';
 import { BareScreen, KeyboardAvoid, Logo } from '../components/chrome';
 import { BtnPrimary, BtnText, Field } from '../components/ui';
-import { useStyles } from '../design/styles';
 import { useTheme } from '../design/theme';
 import { useApp } from '../state/app';
 import { useAuthStore } from '../state/auth';
@@ -15,7 +14,7 @@ import { ApiError } from '../lib/api-client';
 
 function Login() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   const router = useRouter();
   const { setNet } = useApp();
   const setSession = useAuthStore((st) => st.setSession);

@@ -8,9 +8,10 @@
  *
  *  Used by the health-worker screens (Health, Case, Guidance, Login) until their own Urdu PR.
  *  Delete the wrapper from a route as soon as that screen reads its text from `useApp().tr`. */
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useMemo } from 'react';
 import { View } from 'react-native';
-import { ThemeProvider, useTheme } from '../design/theme';
+import { makeStyles, useStyles } from '../design/styles';
+import { ThemeProvider, themeFor, useTheme } from '../design/theme';
 import { directionStyle } from '../state/app';
 
 const EnglishOnlyFlag = createContext(false);
@@ -22,6 +23,17 @@ export const EnglishOnly = ({ children }: { children: React.ReactNode }) => (
 
 /** True inside a route wrapped in `EnglishOnly`. */
 export const useEnglishOnly = () => useContext(EnglishOnlyFlag);
+
+/** Styles for the text a screen draws itself. A screen's own `useStyles()` runs above the English
+ *  provider that `Chromed` / `BareScreen` add around their children, so it would hand an
+ *  `EnglishOnly` screen the Urdu type scale. Use this in those screens instead. */
+export const useContentStyles = () => {
+  const t = useTheme();
+  const englishOnly = useEnglishOnly();
+  const appStyles = useStyles();
+  const englishStyles = useMemo(() => makeStyles(themeFor(t.name, 'en')), [t.name]);
+  return englishOnly ? englishStyles : appStyles;
+};
 
 /** English type scale and left-to-right layout for `children`. */
 export const EnglishContent = ({ children }: { children: React.ReactNode }) => {

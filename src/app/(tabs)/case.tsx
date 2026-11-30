@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { EnglishOnly } from '../../components/english-only';
+import { EnglishOnly, useContentStyles } from '../../components/english-only';
 import { ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as Crypto from 'expo-crypto';
 import { Chromed, KeyboardAvoid } from '../../components/chrome';
 import { BtnPrimary, CheckRow, Field, SectionLabel, Seg } from '../../components/ui';
-import { useStyles } from '../../design/styles';
 import { useTheme } from '../../design/theme';
 import { useApp } from '../../state/app';
 import { database } from '../../lib/db';
@@ -19,7 +18,7 @@ const OUTCOMES = ['Referred to facility', 'Treated at home', 'Follow-up in 2 day
 
 function NewCase() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   const router = useRouter();
   const { setNet } = useApp();
   const [age, setAge] = useState('');

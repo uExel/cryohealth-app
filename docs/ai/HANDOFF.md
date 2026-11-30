@@ -12,7 +12,9 @@ follows the phone (Urdu if the locale starts with `ur`). #1 stays open: this is 
 The health-worker screens (Health, Case, Guidance, Login) are NOT translated. They are wrapped in
 `EnglishOnly`, so their content stays English and left-to-right while the app bar, banner, SOS
 sheet and tab bar around them follow the language. A test requires every route to either use
-`tr()` or be wrapped in `EnglishOnly`.
+`tr()` or be wrapped in `EnglishOnly`. Those screens draw their own text with
+`useContentStyles()` (english-only.tsx), never `useStyles()`: a screen's own `useStyles()` runs above
+the English provider and returns the Urdu type scale (found by the independent verifier of this PR).
 
 ## Done this session
 - `src/lib/strings.ts`: English and Urdu interface text, 116 keys. The Urdu is typed against
@@ -26,8 +28,12 @@ sheet and tab bar around them follow the language. A test requires every route t
   styling became start/end or `textAlign: 'auto'`. Each is marked `rtl:`.
 - Fixed a latent bug: Urdu text on Home, Lakes and Alert detail was rendered in the English type
   scale. `typeUrdu` was only ever used on the critical screen.
-- Tests: 120 tests in 11 suites (was 46). Guards: no `left`/`right` style in `app/` or
-  `components/` or the shared sheet, and the route rule above. Each guard was mutation-checked.
+- Fixed after independent verification: Login, Health, Case and Guidance showed some English text
+  (titles, callouts, the SEX label, the guidance notice and source) in the Nastaliq scale in Urdu
+  mode. They now use `useContentStyles()`.
+- Tests: 124 tests in 12 suites (was 46). Guards: no `left`/`right` style in `app/` or
+  `components/` or the shared sheet, the route rule above, and no `useStyles()` in an `EnglishOnly`
+  screen. A render test covers `useContentStyles()` in an Urdu app. Each guard was mutation-checked.
 
 ## Not done / deferred
 - NOT run on a device or emulator. Everything about layout is unverified: that `direction: 'rtl'`

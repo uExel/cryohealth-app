@@ -1,12 +1,11 @@
 import React from "react";
-import { EnglishOnly } from '../../components/english-only';
+import { EnglishOnly, useContentStyles } from '../../components/english-only';
 import { ScrollView, Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import withObservables from "@nozbe/with-observables";
 import { Q } from "@nozbe/watermelondb";
 import { Chromed } from "../../components/chrome";
 import { Disclaimer, GuidanceCard, Provenance } from "../../components/guidance";
-import { useStyles } from "../../design/styles";
 import { useTheme } from "../../design/theme";
 import { useApp } from "../../state/app";
 import { database } from "../../lib/db";
@@ -18,7 +17,7 @@ import type { ApiProtocolStep } from "../../lib/api-types";
  *  screen can have (docs/ai/planning/task-5-findings.md §3). */
 function NoMatch() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   return (
     <Chromed title="Guidance" back>
       <Disclaimer />
@@ -53,7 +52,7 @@ function bodyFallbackSteps(body: string): ApiProtocolStep[] {
  *  conservative default is to show nothing rather than guess. */
 function NotYetAvailablePublic() {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   return (
     <Chromed title="Guidance" back>
       <Disclaimer />
@@ -69,7 +68,7 @@ function NotYetAvailablePublic() {
 
 function GuidanceContent({ protocol }: { protocol: ProtocolModel }) {
   const t = useTheme();
-  const s = useStyles();
+  const s = useContentStyles();
   const { mode } = useApp();
 
   if (!protocol.steps && mode !== "chw") return <NotYetAvailablePublic />;

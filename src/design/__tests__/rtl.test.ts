@@ -139,6 +139,18 @@ describe("every screen is either translated or marked English-only", () => {
       .sort();
     expect(englishOnly).toEqual(["(tabs)/case.tsx", "(tabs)/guidance.tsx", "(tabs)/health.tsx", "login.tsx"]);
   });
+
+  test("an English-only screen draws its own text with useContentStyles, not useStyles", () => {
+    // A screen's own useStyles() runs above the English provider, so it would style English words
+    // in the Nastaliq type scale. Use useContentStyles() from components/english-only instead.
+    const offenders = sourceFiles(appDir)
+      .filter((f) => {
+        const source = fs.readFileSync(f, "utf8");
+        return /\bEnglishOnly\b/.test(source) && /\buseStyles\s*\(/.test(source);
+      })
+      .map((f) => path.relative(appDir, f).replace(/\\/g, "/"));
+    expect(offenders).toEqual([]);
+  });
 });
 
 describe("screens and components use start/end, not left/right", () => {
