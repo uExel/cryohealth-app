@@ -91,7 +91,7 @@ export const AppBar = ({ title, sub, back }: { title: string; sub?: string; back
           style={[s.btnDanger, { minHeight: t.size.minTouch, paddingHorizontal: 12 }]}
           onPress={() => setSosOpen(true)}
         >
-          <Phone size={15} color="#fff" strokeWidth={2.4} />
+          <Phone size={15} color={t.color.onTier} strokeWidth={2.4} />
           <Text style={s.btnDangerLabel}>SOS</Text>
         </Pressable>
       </View>
@@ -171,10 +171,17 @@ export const SosSheet = () => {
   );
 };
 
+/** A screen with no tab bar. It keeps its last row above the Android navigation bar, which draws
+ *  over the app (edge-to-edge) and would otherwise cover a bottom button. */
 export const BareScreen = ({ children }: { children: React.ReactNode }) => {
   const s = useStyles();
+  const insets = useSafeAreaInsets();
   const englishOnly = useEnglishOnly();
-  return <View style={s.screen}>{englishOnly ? <EnglishContent>{children}</EnglishContent> : children}</View>;
+  return (
+    <View style={[s.screen, { paddingBottom: insets.bottom }]}>
+      {englishOnly ? <EnglishContent>{children}</EnglishContent> : children}
+    </View>
+  );
 };
 
 /** Chromed screen shell: app bar + sync banner above content. Tab bar comes from the navigator. */

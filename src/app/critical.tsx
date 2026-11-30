@@ -3,11 +3,13 @@
 import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, findNodeHandle, Platform, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TriangleAlert } from 'lucide-react-native';
 import withObservables from '@nozbe/with-observables';
 import { Q } from '@nozbe/watermelondb';
 import { useStyles } from '../design/styles';
+import { criticalStatusBarStyle } from '../design/system-bars';
 import { useTheme } from '../design/theme';
 import { useApp } from '../state/app';
 import { tierLabel } from '../lib/format';
@@ -45,11 +47,12 @@ function Critical({ alerts }: { alerts: AlertModel[] }) {
     // s.critical's own paddingTop was a fixed guess (56px) tied to whichever device it
     // was last measured against — this is a fullScreenModal with no navigator safe-area
     // handling, so it's overridden here with the real per-device inset + breathing room.
-    <View style={[s.critical, { paddingTop: insets.top + t.space.lg }]}>
+    <View style={[s.critical, { paddingTop: insets.top + t.space.lg, paddingBottom: 28 + insets.bottom }]}>
+      <StatusBar style={criticalStatusBarStyle(t.isDark)} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <TriangleAlert size={18} color="#fff" strokeWidth={2.8} />
+        <TriangleAlert size={18} color={t.color.onTier} strokeWidth={2.8} />
         {/* No tracking in Urdu: it breaks the joins between letters. */}
-        <Text style={{ ...t.type.label, color: 'rgba(255,255,255,0.85)', letterSpacing: rtl ? 0 : 2 }}>{tierLabel('critical', lang)}</Text>
+        <Text style={{ ...t.type.label, color: t.color.onTier, opacity: 0.9, letterSpacing: rtl ? 0 : 2 }}>{tierLabel('critical', lang)}</Text>
       </View>
       <Text ref={headRef} accessibilityRole="alert" style={[s.criticalHead, { marginTop: 14 }]}>
         {HEAD}
@@ -63,10 +66,10 @@ function Critical({ alerts }: { alerts: AlertModel[] }) {
             <Text style={s.criticalVal}>{v}</Text>
           </View>
         ))}
-        <Text style={{ ...t.type.footnote, color: 'rgba(255,255,255,0.8)', marginTop: 'auto' }}>{tr('critical.honest')}</Text>
+        <Text style={{ ...t.type.footnote, color: t.color.onTier, opacity: 0.9, marginTop: 'auto' }}>{tr('critical.honest')}</Text>
       </View>
       <Pressable
-        style={{ minHeight: t.size.controlPrimary, backgroundColor: '#ffffff', justifyContent: 'center', paddingHorizontal: t.space.lg }}
+        style={{ minHeight: t.size.controlPrimary, backgroundColor: t.color.onTier, justifyContent: 'center', paddingHorizontal: t.space.lg }}
         onPress={() => {
           // Close this root-stack modal first, then open the detail inside the tabs, so
           // the detail keeps its tab bar and back button instead of stacking a second
@@ -78,10 +81,10 @@ function Critical({ alerts }: { alerts: AlertModel[] }) {
         <Text style={{ ...t.type.headline, fontSize: 16, color: t.color.tier.critical }}>{tr('critical.seeWhat')}</Text>
       </Pressable>
       <Pressable
-        style={{ minHeight: t.size.control, borderWidth: 1, borderColor: 'rgba(255,255,255,0.8)', justifyContent: 'center', paddingHorizontal: t.space.lg, marginTop: 10 }}
+        style={{ minHeight: t.size.control, borderWidth: 1, borderColor: t.color.onTier, justifyContent: 'center', paddingHorizontal: t.space.lg, marginTop: 10 }}
         onPress={() => router.back()}
       >
-        <Text style={{ ...t.type.headline, fontSize: 15, color: '#ffffff' }}>{tr('critical.seen')}</Text>
+        <Text style={{ ...t.type.headline, fontSize: 15, color: t.color.onTier }}>{tr('critical.seen')}</Text>
       </Pressable>
     </View>
   );

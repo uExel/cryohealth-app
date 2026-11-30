@@ -186,7 +186,7 @@ export const makeStyles = (t: Theme) =>
       gap: 9,
       paddingHorizontal: t.space.lg,
     },
-    btnDangerLabel: { ...t.type.headline, fontSize: 15, color: '#ffffff' },
+    btnDangerLabel: { ...t.type.headline, fontSize: 15, color: t.color.onTier }, // contrast: was '#ffffff'
 
     btnText: { minHeight: 48, justifyContent: 'center' },
     btnTextLabel: { ...t.type.headline, fontSize: 15, color: t.color.accent, textAlign: 'auto' }, // rtl: was 'left'
@@ -237,7 +237,7 @@ export const makeStyles = (t: Theme) =>
     toggleTrack: { width: t.size.toggleW, height: t.size.toggleH, backgroundColor: t.color.surface, borderWidth: 1, borderColor: t.color.line },
     toggleTrackOn: { backgroundColor: t.color.accent, borderWidth: 0 },
     toggleKnob: { position: 'absolute', top: 2, start: 2, width: 22, height: 22, backgroundColor: t.color.muted }, // rtl: was left
-    toggleKnobOn: { top: 3, start: undefined, end: 3, backgroundColor: '#ffffff' }, // rtl: was left/right
+    toggleKnobOn: { top: 3, start: undefined, end: 3, backgroundColor: t.color.onAccent }, // rtl: was left/right; contrast: was '#ffffff'
 
     seg: { flexDirection: 'row', borderWidth: t.border.rule, borderColor: t.color.line },
     segOpt: { flex: 1, minHeight: t.size.control, alignItems: 'center', justifyContent: 'center' },
@@ -257,7 +257,7 @@ export const makeStyles = (t: Theme) =>
       backgroundColor: t.color.tier.critical,
       alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3,
     },
-    tabBadgeLabel: { ...t.type.badge, fontSize: 10, letterSpacing: 0, color: '#ffffff' },
+    tabBadgeLabel: { ...t.type.badge, fontSize: 10, letterSpacing: 0, color: t.color.onTier }, // contrast: was '#ffffff'
 
     /* ------------------------------------------------- overlays (only 2) */
     scrim: { ...absoluteFillObject, backgroundColor: t.color.scrim, justifyContent: 'flex-end' },
@@ -273,11 +273,13 @@ export const makeStyles = (t: Theme) =>
       backgroundColor: t.color.tier.critical,
       paddingTop: 56, paddingHorizontal: 22, paddingBottom: 28,
     },
-    criticalHead: { ...t.type.hero, fontSize: 52, lineHeight: 49, color: '#ffffff' },
-    criticalUrdu: { ...t.typeUrdu.title1, fontSize: 26, lineHeight: 50, color: '#ffffff' },
-    criticalRule: { height: 2, backgroundColor: 'rgba(255,255,255,0.45)', marginVertical: t.space.xl },
-    criticalKey: { ...t.type.label, color: 'rgba(255,255,255,0.7)', width: 82 },
-    criticalVal: { ...t.type.bodyStrong, fontSize: 18, color: '#ffffff', flex: 1 },
+    // contrast: the text on the critical fill uses onTier (white in light, dark ink in dark; the
+    // dark critical fill is a light coral). Secondary text is 0.9 opaque, which keeps 4.5:1 in both.
+    criticalHead: { ...t.type.hero, fontSize: 52, lineHeight: 49, color: t.color.onTier },
+    criticalUrdu: { ...t.typeUrdu.title1, fontSize: 26, lineHeight: 50, color: t.color.onTier },
+    criticalRule: { height: 2, backgroundColor: t.color.onTier, opacity: 0.45, marginVertical: t.space.xl },
+    criticalKey: { ...t.type.label, color: t.color.onTier, opacity: 0.9, width: 82 },
+    criticalVal: { ...t.type.bodyStrong, fontSize: 18, color: t.color.onTier, flex: 1 },
   });
 
 export const useStyles = () => {
@@ -293,8 +295,8 @@ export const tierColor = (t: Theme, tier: Tier) => t.color.tier[tier];
 /** Badge and wash fills. Text on this is `color.text` or the tier solid. */
 export const tierSoft = (t: Theme, tier: Tier) => t.color.tierSoft[tier];
 
-/** CRITICAL inverts: solid fill, white text. Every other tier uses the soft fill. */
+/** CRITICAL inverts: solid fill, `onTier` text. Every other tier uses the soft fill. */
 export const tierBadgeStyle = (t: Theme, tier: Tier) =>
   tier === 'critical'
-    ? { bg: t.color.tier.critical, fg: '#ffffff' }
+    ? { bg: t.color.tier.critical, fg: t.color.onTier } // contrast: was '#ffffff'
     : { bg: t.color.tierSoft[tier], fg: t.color.tier[tier] };

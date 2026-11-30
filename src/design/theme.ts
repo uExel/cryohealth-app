@@ -51,7 +51,8 @@ const palette = {
     accent: '#4aa8dd',
     accentInk: '#9ed2f0',
     accentSoft: '#12303f',
-    onAccent: '#ffffff',
+    // note 2026-11-30 (dark-mode contrast): was '#ffffff', which is 2.65:1 on this accent.
+    onAccent: '#0d151a',
     onTier: '#0d151a',
     tier: { normal: '#4bbd84', watch: '#e0b23c', high: '#f2873a', critical: '#ff6a5e' },
     tierSoft: { normal: '#123024', watch: '#332811', high: '#3a2211', critical: '#3d1512' },
@@ -209,7 +210,7 @@ export const useTheme = () => useContext(ThemeContext);
 export const bannerFor = (t: Theme, net: NetState) => {
   switch (net) {
     case 'offline': return { bg: t.color.text, fg: t.color.bg, text: 'Offline — showing saved information', retry: true };
-    case 'syncing': return { bg: t.color.accent, fg: '#ffffff', text: 'Syncing… 2 of 5 items', retry: false };
+    case 'syncing': return { bg: t.color.accent, fg: t.color.onAccent, text: 'Syncing… 2 of 5 items', retry: false };
     case 'failed':  return { bg: t.color.tier.watch, fg: t.isDark ? '#0d151a' : '#1a1300', text: 'Sync failed — tap to retry', retry: true };
     case 'stale':   return { bg: t.color.tier.watch, fg: t.isDark ? '#0d151a' : '#1a1300', text: 'Data is 3 days old', retry: true };
     default: return null;

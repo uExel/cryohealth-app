@@ -4,9 +4,12 @@
 import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WifiOff, RefreshCw } from 'lucide-react-native';
 import { Logo, Wordmark } from '../components/chrome';
 import { useApp } from '../state/app';
+import { splashStatusBarStyle } from '../design/system-bars';
 import { useTheme } from '../design/theme';
 import { useAuthStore } from '../state/auth';
 import { shouldShowBatteryPrompt } from '../lib/battery-settings';
@@ -15,6 +18,7 @@ export default function Splash() {
   const router = useRouter();
   const { net, rtl, tr } = useApp();
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const authStatus = useAuthStore((s) => s.status);
   const offline = net === 'offline' || net === 'failed' || net === 'stale';
 
@@ -37,6 +41,7 @@ export default function Splash() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0a4d76' }}>
+      <StatusBar style={splashStatusBarStyle} />
       <View style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 26 }}>
         <View style={{ marginBottom: 22 }}>
           <Logo size={76} color="#ffffff" />
@@ -52,7 +57,7 @@ export default function Splash() {
           {tr('splash.tagline')}
         </Text>
       </View>
-      <View style={{ paddingHorizontal: 26, paddingBottom: 34 }}>
+      <View style={{ paddingHorizontal: 26, paddingBottom: 34 + insets.bottom }}>
         <View style={{ height: 4, backgroundColor: 'rgba(255,255,255,0.28)', marginBottom: 12 }}>
           <View style={{ height: 4, width: authStatus === 'loading' ? '40%' : '100%', backgroundColor: '#ffffff' }} />
         </View>
