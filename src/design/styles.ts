@@ -64,12 +64,12 @@ export const makeStyles = (t: Theme) =>
       borderBottomColor: t.color.line,
     }, // appbar: lost height, flexDirection, alignItems and gap
     appBarActions: { minHeight: t.size.appBar, flexDirection: 'row', alignItems: 'center', gap: t.space.sm + 2 }, // appbar: new
-    appBarEnd: { marginStart: 'auto' }, // appbar: new, pushes settings, language and SOS to the end edge
+    appBarEnd: { marginStart: 'auto' }, // appbar: new
     appBarLang: {
       minWidth: t.size.minTouch, minHeight: t.size.minTouch, paddingHorizontal: t.space.xs,
       alignItems: 'center', justifyContent: 'center',
       borderWidth: 1, borderColor: t.color.line,
-    }, // appbar: new, grows with its label instead of a fixed 44 square
+    }, // appbar: new
     appBarTitleBand: { paddingBottom: t.space.sm }, // appbar: new
     appBarTitle: { ...t.type.title3, color: t.color.text },
     appBarSub: { ...t.type.label, color: t.color.muted },

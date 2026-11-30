@@ -51,9 +51,6 @@ export const AppBar = ({ title, sub, back }: { title: string; sub?: string; back
   // The back arrow points the way a page is left behind: right in right-to-left.
   const BackIcon = rtl ? ChevronRight : ChevronLeft;
   return (
-    // Safe-area top inset varies by device (notch/Dynamic Island height differs across iPhone
-    // models). Padding it here, on a wrapper separate from the bar below, clears the status bar
-    // on every device and leaves the action row's own height and alignment untouched.
     <View style={{ paddingTop: insets.top, backgroundColor: t.color.bg }}>
       <View style={s.appBar}>
         <View style={s.appBarActions}>

@@ -39,8 +39,6 @@ const flat = (style: unknown): Flat => (typeof style === 'function' ? {} : (Styl
 const LONG_SUB =
   'Pediatric severe pneumonia and very severe febrile disease: assess, classify, treat and refer at once, then review in two days';
 
-// The strings each chromed screen passes to AppBar today (home.tsx, alerts.tsx, health.tsx,
-// case.tsx, guidance.tsx, settings.tsx). Health, Case and Guidance stay hard-coded English.
 const screens = (lang: Lang): { name: string; title: string; sub?: string }[] => {
   const tr = (key: StringKey) => translate(lang, key);
   return [
