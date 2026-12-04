@@ -1,50 +1,60 @@
 # HANDOFF — CryoHealth-app — 2026-11-30
-Session: dark-mode-contrast-and-system-bars  Model: claude-sonnet-5-5  Branch: fix/dark-mode-contrast-and-system-bars  Goal: v1 UI audit, PR A (items C2, N3, N2)  Task: none (no GitHub issue; found by a real-device audit)
-Prior session archived: docs/ai/sessions/2026-11-30-urdu-rtl-public-path-handoff.md
+Session: app-bar-two-rows  Model: claude-sonnet-5-5  Branch: fix/app-bar-two-rows  Goal: v1 UI audit, PR B (truncated app bar titles)  Task: none (no GitHub issue; found by a real-device audit)
+Prior session archived: docs/ai/sessions/2026-11-30-dark-mode-contrast-handoff.md
 
 ## State
-PR #12 (Urdu and right-to-left for the public hazard path) is merged to main as 67a83cc. #1 stays open.
-This branch is PR A of the v1 UI fixes found on a real phone (OPPO A11k, 360 dp). It fixes three things.
+This branch is PR B of the v1 UI fixes found on a real phone (OPPO A11k, 360 dp). It is based on main at
+f3a2c8f, which already holds PR A (dark-mode contrast, status bar, bottom inset, #13).
 
-1. Dark-mode contrast (C2). Text on the critical fill and on the accent fill is now `onTier` / `onAccent`
-   instead of a fixed white. In the dark theme those are dark ink: white was 2.81:1 on the critical
-   fill (SOS button, tab badge, critical badge, critical screen) and 2.65:1 on the accent fill
-   (primary buttons, syncing banner, checkbox tick, toggle knob). Dark `onAccent` changed from
-   `#ffffff` to `#0d151a` (6.97:1). The light theme is unchanged. Secondary text on the critical
-   screen is now 0.9 opaque, which stays above 4.5:1 in both themes.
-2. System bars (N3). The status bar follows the app theme (`ThemedStatusBar`, `design/system-bars.ts`)
-   instead of `auto`, the splash forces light icons (it is dark blue in both themes), and the critical
-   screen sets icons to match its text. A theme pinned in Settings is also pushed to the system with
-   `Appearance.setColorScheme`, so the phone's own bars follow it.
-3. Bottom inset (N2). `BareScreen` (welcome, permission, battery, login), the splash and the critical
-   screen keep their last row above the Android navigation bar.
+The app bar titles and subtitles were cut at 360 dp ("CryoHea…", "Health a…", "Guidance" subtitle,
+"GILGIT-BALT…", "New c…"). The bar was one fixed-height row, so the title column got about 83 to 101 dp
+after the logo, settings, language and SOS buttons. The bar is now a column of two parts.
+
+1. An action row, at least `size.appBar` (56) high. The logo or back button sits at the start. Settings,
+   the language toggle (`اردو` / `EN`) and SOS sit at the end edge, so the row mirrors in Urdu.
+2. A full-width title band below it. The title and subtitle wrap and carry no `numberOfLines` or
+   `ellipsizeMode`. A 2 px rule runs under both.
+
+`AppBar` and `Chromed` keep their props, so no call site changed. `theme.ts` is untouched.
+`size.appBar` keeps its value and now means the action row's minimum height. The language button uses
+`minWidth` and `minHeight` of 44 instead of a fixed 44 square, so it grows with its label at large font scale.
 
 ## Done this session
-- `src/design/theme.ts`, `styles.ts`: dated `contrast:` notes where a fixed white became a token.
-- `src/components/ui.tsx`, `chrome.tsx`: icons use `onTier` / `onAccent`; `BareScreen` adds the bottom inset.
-- `src/app/critical.tsx`, `index.tsx`, `_layout.tsx`, `src/state/app.tsx`: as above.
-- Tests: 144 tests in 15 suites (was 124 in 12). `contrast.test.ts` checks the real theme tokens in both
-  themes and fails on a fixed white in `styles.ts`, `ui.tsx`, `chrome.tsx` or `critical.tsx`.
-  `system-bars.test.ts` and `bare-screen.test.tsx` cover the status bar mapping and the bottom inset.
-  Each was mutation-checked: dark `onAccent` back to white (3 fail), a fixed white back in a style
-  (1 fails), `BareScreen` without the inset (2 fail).
+- `src/design/styles.ts`: dated `note 2026-11-30` and `appbar:` markers. `appBar` lost `height`,
+  `flexDirection`, `alignItems` and `gap`. New `appBarActions`, `appBarEnd`, `appBarLang`, `appBarTitleBand`.
+- `src/components/chrome.tsx`: `AppBar` body rebuilt as above. The `minWidth: 0` wrapper and its comment
+  are gone, and the safe-area comment no longer says "fixed-height row".
+- `src/components/__tests__/app-bar.test.tsx`: new, 31 tests. English and Urdu, with and without back, over
+  the real strings of Home, Alerts, Health, New case, Guidance and Settings plus a 120 and a 252 character
+  subtitle. It checks no `numberOfLines` or `ellipsizeMode`, no `height` or `maxHeight` above the title, the
+  title never in a row, no button in the title band, all four buttons in the action row, the language label,
+  the language button's minimum sizes, Nastaliq leading, and an action row width budget at 360 dp for font
+  scale 1.0 and 2.0. The SOS label width in that budget is an estimate.
+- `docs/design/DESIGN_SYSTEM.md`: the AppBar text rewritten. It now names the settings button. This file is
+  binding, so it needs the owner's sign-off.
+- Mutation checks, each restored afterwards: `numberOfLines={1}` back on the title (4 tests fail), `height` back
+  on `appBar` (4 fail), `minWidth` removed from `appBarLang` (4 fail).
 
 ## Not done / deferred
-- NOT run on a device. The phone has an older build installed, so none of this is seen on screen yet.
-  To check on a phone, in light and dark: the SOS button and tab badge, primary buttons and the syncing
-  banner, the critical screen (open it with `cryohealth:///critical`), the status bar clock and battery
-  on every screen, and that the splash text and the critical screen's buttons clear the navigation bar.
-- Whether `Appearance.setColorScheme` also turns the Android navigation bar icons dark or light is
-  unverified. If the bar stays light grey under a dark app, add `expo-navigation-bar` (a new dependency).
-- The splash and the critical screen's inset have no automated test (they need the database and router).
-- PR B (compact header language toggle `اردو` / `EN` plus a `minHeight` app bar, to fix the truncated
-  titles) and the other audit items (N1 raw timestamps, M1, M2, M6) are separate PRs.
+- NOT run on a device or emulator. Real glyph widths, wrapping, Nastaliq clipping and font scale are
+  unverified. Jest has no layout engine.
+- Manual check wanted before merge. On a 360 dp phone at font scale 1.0, 1.3 and 2.0, open Home, Alerts,
+  Health, New case, Guidance and Settings in English and Urdu, and one screen with a 300 character data
+  subtitle.
+- The bar is taller now, about +44 dp in English and +76 dp in Urdu with a subtitle (estimates). A very long
+  data subtitle (`protocol.title`, `downstreamSummary`) makes it taller still. A 3 line cap on the subtitle
+  was considered and not taken, because it would truncate.
+- The hard-coded English titles on Health, Case and Guidance stay as they are, and use Nastaliq line heights
+  in Urdu.
+- Other audit items (N1 raw timestamps, M1, M2, M6) are separate PRs.
 
 ## Next action
-Build and install this branch on a phone and run the checks above, then PR B.
+Install a build of this branch on a 360 dp phone and run the manual check above, then take the DESIGN_SYSTEM.md
+change to the owner.
 
 ## Open questions for a human
-- Is a device build of this branch wanted on the OPPO test phone? It replaces the installed app. — blocking: for device checks
+- Does the owner accept the DESIGN_SYSTEM.md AppBar rewrite (two parts, wrapping title band)? — blocking: for merge
+- Should a data-driven subtitle be capped at 3 lines? Not capped now, to avoid truncation. — non-blocking
 
 ## Failed approaches (do not retry)
 - none this session
@@ -53,14 +63,13 @@ Build and install this branch on a phone and run the checks above, then PR B.
 - none
 
 ## Files touched
-src/design/{theme,styles,system-bars}.ts, src/components/{ui,chrome}.tsx, src/app/{_layout,index,critical}.tsx,
-src/state/app.tsx, tests under src/design/__tests__ and src/components/__tests__, docs/ai/HANDOFF.md,
-docs/ai/sessions/2026-11-30-urdu-rtl-public-path-handoff.md
+src/design/styles.ts, src/components/chrome.tsx, src/components/__tests__/app-bar.test.tsx,
+docs/design/DESIGN_SYSTEM.md, docs/ai/HANDOFF.md, docs/ai/sessions/2026-11-30-dark-mode-contrast-handoff.md
 
 ## Verification status
-tests: `npm test` 15 suites, 144 tests pass
+tests: `npm test` 16 suites, 175 tests pass (baseline 15 suites, 144 tests); `rtl.test.ts` and `contrast.test.ts` unchanged and passing
 review: `tsc --noEmit` 0 errors; `expo lint` 0 errors (the 1 existing `src/design/styles.ts` warning remains)
 qa: not run on a device or emulator
 
 ## Resume with
-/uexel:orient   (then: device check of PR A, or PR B)
+/uexel:orient   (then: device check of PR B, or the next audit item)

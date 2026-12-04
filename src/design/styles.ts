@@ -20,6 +20,12 @@ import { Theme, Tier, useTheme } from './theme';
 // use start/end (textAlign 'left' became 'auto') so the layout mirrors when the root direction is
 // rtl. In left-to-right they resolve to exactly the old values. Marked "rtl:" where changed.
 // Fold into the design project's tokens.json upstream.
+//
+// note 2026-11-30 (app bar, PR B): the bar was one fixed-height row, so a 360 dp phone left the
+// title about 83 to 101 dp and cut it to "CryoHea...". It is now a column of an action row (at
+// least size.appBar high) and a full-width title band that wraps, so nothing is a fixed-height
+// text box. size.appBar keeps its value and now means that row's minimum height. Marked "appbar:".
+// Fold into the design project's tokens.json upstream.
 export const makeStyles = (t: Theme) =>
   StyleSheet.create({
     /* ---------------------------------------------------------- surfaces */
@@ -52,15 +58,19 @@ export const makeStyles = (t: Theme) =>
 
     /* ----------------------------------------------------------- app bar */
     appBar: {
-      height: t.size.appBar,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: t.space.sm + 2,
       paddingHorizontal: t.space.md + 2,
       backgroundColor: t.color.bg,
       borderBottomWidth: t.border.rule,
       borderBottomColor: t.color.line,
-    },
+    }, // appbar: lost height, flexDirection, alignItems and gap
+    appBarActions: { minHeight: t.size.appBar, flexDirection: 'row', alignItems: 'center', gap: t.space.sm + 2 }, // appbar: new
+    appBarEnd: { marginStart: 'auto' }, // appbar: new
+    appBarLang: {
+      minWidth: t.size.minTouch, minHeight: t.size.minTouch, paddingHorizontal: t.space.xs,
+      alignItems: 'center', justifyContent: 'center',
+      borderWidth: 1, borderColor: t.color.line,
+    }, // appbar: new
+    appBarTitleBand: { paddingBottom: t.space.sm }, // appbar: new
     appBarTitle: { ...t.type.title3, color: t.color.text },
     appBarSub: { ...t.type.label, color: t.color.muted },
 

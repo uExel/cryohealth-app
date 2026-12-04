@@ -51,49 +51,44 @@ export const AppBar = ({ title, sub, back }: { title: string; sub?: string; back
   // The back arrow points the way a page is left behind: right in right-to-left.
   const BackIcon = rtl ? ChevronRight : ChevronLeft;
   return (
-    // Safe-area top inset varies by device (notch/Dynamic Island height differs
-    // across iPhone models) — padding it here, on a wrapper separate from the
-    // fixed-height row below, keeps the row's own height/alignment untouched
-    // while still clearing the status bar on every device, not just whichever
-    // one this was last measured against.
     <View style={{ paddingTop: insets.top, backgroundColor: t.color.bg }}>
       <View style={s.appBar}>
-        {back ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr('a11y.back')}
-            style={[s.btnIcon, { borderWidth: 0 }]}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/home'))}
-          >
-            <BackIcon size={22} color={t.color.text} strokeWidth={2.4} />
+        <View style={s.appBarActions}>
+          {back ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tr('a11y.back')}
+              style={[s.btnIcon, { borderWidth: 0 }]}
+              onPress={() => (router.canGoBack() ? router.back() : router.replace('/home'))}
+            >
+              <BackIcon size={22} color={t.color.text} strokeWidth={2.4} />
+            </Pressable>
+          ) : (
+            <Logo />
+          )}
+          <Pressable accessibilityLabel={tr('a11y.settings')} style={[s.btnIcon, s.appBarEnd]} onPress={() => router.push('/settings')}>
+            <Settings2 size={18} color={t.color.text} strokeWidth={2.2} />
           </Pressable>
-        ) : (
-          <Logo />
-        )}
-        {/* minWidth: 0 lets the column shrink below its text so the fixed-height bar never
-            wraps (three action buttons leave little room on a 360dp phone). */}
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={s.appBarTitle} numberOfLines={1} ellipsizeMode="tail">{title}</Text>
-          {sub ? <Text style={s.appBarSub} numberOfLines={1} ellipsizeMode="tail">{sub}</Text> : null}
+          <Pressable
+            accessibilityLabel={tr('a11y.switchLanguage')}
+            style={s.appBarLang}
+            onPress={() => setLang(lang === 'en' ? 'ur' : 'en')}
+          >
+            <Text style={[s.footnote, { color: t.color.text }]}>{lang === 'en' ? 'اردو' : 'EN'}</Text>
+          </Pressable>
+          <Pressable
+            accessibilityLabel={tr('a11y.sos')}
+            style={[s.btnDanger, { minHeight: t.size.minTouch, paddingHorizontal: 12 }]}
+            onPress={() => setSosOpen(true)}
+          >
+            <Phone size={15} color={t.color.onTier} strokeWidth={2.4} />
+            <Text style={s.btnDangerLabel}>SOS</Text>
+          </Pressable>
         </View>
-        <Pressable accessibilityLabel={tr('a11y.settings')} style={s.btnIcon} onPress={() => router.push('/settings')}>
-          <Settings2 size={18} color={t.color.text} strokeWidth={2.2} />
-        </Pressable>
-        <Pressable
-          accessibilityLabel={tr('a11y.switchLanguage')}
-          style={s.btnIcon}
-          onPress={() => setLang(lang === 'en' ? 'ur' : 'en')}
-        >
-          <Text style={[s.footnote, { color: t.color.text }]}>{lang === 'en' ? 'اردو' : 'EN'}</Text>
-        </Pressable>
-        <Pressable
-          accessibilityLabel={tr('a11y.sos')}
-          style={[s.btnDanger, { minHeight: t.size.minTouch, paddingHorizontal: 12 }]}
-          onPress={() => setSosOpen(true)}
-        >
-          <Phone size={15} color={t.color.onTier} strokeWidth={2.4} />
-          <Text style={s.btnDangerLabel}>SOS</Text>
-        </Pressable>
+        <View style={s.appBarTitleBand}>
+          <Text style={s.appBarTitle} accessibilityRole="header">{title}</Text>
+          {sub ? <Text style={s.appBarSub}>{sub}</Text> : null}
+        </View>
       </View>
     </View>
   );
