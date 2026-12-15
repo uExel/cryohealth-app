@@ -8,6 +8,7 @@ import { useStyles } from '../../design/styles';
 import { Tier, useTheme } from '../../design/theme';
 import { useApp } from '../../state/app';
 import { useSyncRefresh } from '../../lib/use-refresh';
+import { useLastSyncStore } from '../../lib/last-sync';
 import { database } from '../../lib/db';
 import { LakeModel } from '../../lib/db/models/LakeModel';
 import { relativeTime } from '../../lib/format';
@@ -20,11 +21,12 @@ function Lakes({ lakes }: { lakes: LakeModel[] }) {
   const t = useTheme();
   const { lang, tr } = useApp();
   const refreshControl = useSyncRefresh();
+  const lastSyncedAt = useLastSyncStore((st) => st.lastSyncedAt);
   const sorted = [...lakes].sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier]);
 
   return (
     <Chromed title={tr('lakes.title')} sub={tr('place.gb')}>
-      <FreshRow stamp={tr('lakes.fresh', { time: sorted[0] ? relativeTime(sorted[0].serverUpdatedAt, lang) : '—' })} />
+      <FreshRow stamp={lastSyncedAt ? tr('lakes.fresh', { time: relativeTime(lastSyncedAt, lang) }) : tr('sync.never')} />
       <ScrollView style={s.scroll} refreshControl={refreshControl}>
         {sorted.length === 0 ? (
           <View style={{ padding: t.space.lg }}>

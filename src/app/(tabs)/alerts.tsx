@@ -7,6 +7,7 @@ import { AlertCard, AlertCardData, FreshRow } from '../../components/hazard';
 import { useStyles } from '../../design/styles';
 import { useTheme } from '../../design/theme';
 import { useSyncRefresh } from '../../lib/use-refresh';
+import { useLastSyncStore } from '../../lib/last-sync';
 import { database } from '../../lib/db';
 import { AlertModel } from '../../lib/db/models/AlertModel';
 import { AlertReadModel } from '../../lib/db/models/AlertReadModel';
@@ -36,11 +37,11 @@ function Alerts({ alerts, reads }: { alerts: AlertModel[]; reads: AlertReadModel
   const { lang, tr } = useApp();
   const read = readIds(reads);
   const sorted = [...alerts].sort((a, b) => b.issuedAt.localeCompare(a.issuedAt));
-  const newest = sorted[0];
+  const lastSyncedAt = useLastSyncStore((st) => st.lastSyncedAt);
 
   return (
     <Chromed title={tr('alerts.title')} sub={tr('alerts.sub')}>
-      <FreshRow stamp={newest ? tr('alerts.fresh', { time: relativeTime(newest.issuedAt, lang) }) : tr('alerts.none')} />
+      <FreshRow stamp={lastSyncedAt ? tr('sync.last', { time: relativeTime(lastSyncedAt, lang) }) : tr('sync.never')} />
       <ScrollView style={s.scroll} refreshControl={refreshControl}>
         {sorted.length === 0 ? (
           <View style={{ padding: t.space.lg }}>

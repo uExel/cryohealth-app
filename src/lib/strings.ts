@@ -69,6 +69,8 @@ export const en = {
   // --- lakes
   'lakes.title': 'Lakes',
   'lakes.fresh': 'Tiers current as of last sync · {time}',
+  'sync.last': 'Last synced {time}',
+  'sync.never': 'Not synced yet',
   'lakes.section': 'Monitored lakes · by hazard tier',
 
   // --- alerts list
@@ -215,6 +217,8 @@ export const ur: Record<StringKey, string> = {
 
   'lakes.title': 'جھیلیں',
   'lakes.fresh': 'درجے آخری سنک کے مطابق · {time}',
+  'sync.last': 'آخری سنک: {time}',
+  'sync.never': 'ابھی سنک نہیں ہوا',
   'lakes.section': 'زیرِ نگرانی جھیلیں · خطرے کے درجے کے مطابق',
 
   'alerts.title': 'الرٹس',

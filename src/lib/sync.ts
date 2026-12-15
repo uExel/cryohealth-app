@@ -9,6 +9,7 @@ import { AlertModel } from "./db/models/AlertModel";
 import { ChwCaseModel } from "./db/models/ChwCaseModel";
 import { LakeModel } from "./db/models/LakeModel";
 import { ProtocolModel } from "./db/models/ProtocolModel";
+import { useLastSyncStore } from "./last-sync";
 import { syncPushRegistration } from "./push-notifications";
 import {
   createCase,
@@ -164,6 +165,7 @@ export async function runSync(setNet: (n: NetState) => void) {
     let lakesAndAlertsOk = true;
     try {
       await pullLakesAndAlerts();
+      await useLastSyncStore.getState().markSynced();
     } catch (err) {
       console.warn("Lakes/alerts sync failed", err);
       lakesAndAlertsOk = false;

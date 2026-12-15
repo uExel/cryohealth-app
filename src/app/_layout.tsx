@@ -14,6 +14,7 @@ import { statusBarStyle } from "../design/system-bars";
 import { useTheme } from "../design/theme";
 import { useAuthStore } from "../state/auth";
 import { queryClient } from "../lib/query-client";
+import { useLastSyncStore } from "../lib/last-sync";
 import { startSyncEngine } from "../lib/sync";
 import { createStartupGate } from "../lib/startup-gate";
 import * as Notifications from "expo-notifications";
@@ -32,6 +33,7 @@ const ThemedStatusBar = () => <StatusBar style={statusBarStyle(useTheme().isDark
 const AppEffects = () => {
   const { setNet } = useApp();
   const hydrate = useAuthStore((s) => s.hydrate);
+  const hydrateLastSync = useLastSyncStore((s) => s.hydrate);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -50,6 +52,7 @@ const AppEffects = () => {
   useEffect(() => {
     let cancelled = false;
     let stopSync: (() => void) | undefined;
+    void hydrateLastSync();
     hydrate()
       .catch((err) => console.warn("Session hydrate failed", err))
       .finally(() => {
@@ -61,7 +64,7 @@ const AppEffects = () => {
       cancelled = true;
       stopSync?.();
     };
-  }, [hydrate, setNet]);
+  }, [hydrate, hydrateLastSync, setNet]);
 
   useEffect(() => {
     let cancelled = false;
