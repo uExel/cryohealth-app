@@ -4,6 +4,7 @@ import { AppState } from "react-native";
 import type { NetState } from "../design/theme";
 import { useAuthStore } from "../state/auth";
 import { ApiError } from "./api-client";
+import { userIdFromToken } from "./jwt";
 import { database } from "./db";
 import { AlertModel } from "./db/models/AlertModel";
 import { ChwCaseModel } from "./db/models/ChwCaseModel";
@@ -115,7 +116,12 @@ async function pullProtocols() {
  *  so a failed push is simply left queued for the next sync pass. Skipped entirely with
  *  no session: POST /cases is CHW-only, and pushing tokenless just earns a 401. */
 async function pushQueuedCases() {
-  if (!useAuthStore.getState().token) return;
+  const token = useAuthStore.getState().token;
+  if (!token) return;
+  // POST /cases files a case under whoever's token is sent, so a case another health worker
+  // saved on this phone is left queued for their own login. Cases saved before owners were
+  // recorded have none and, like a token whose id cannot be read, push as they always did.
+  const me = userIdFromToken(token);
 
   const queued = await database
     .get<ChwCaseModel>("chw_cases")
@@ -123,6 +129,7 @@ async function pushQueuedCases() {
     .fetch();
 
   for (const c of queued) {
+    if (me && c.ownerId && c.ownerId !== me) continue;
     try {
       await createCase({
         clientCaseId: c.clientCaseId,

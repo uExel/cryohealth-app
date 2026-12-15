@@ -11,6 +11,8 @@ import { database } from '../../lib/db';
 import { ChwCaseModel } from '../../lib/db/models/ChwCaseModel';
 import { getDeviceId } from '../../lib/device-id';
 import { runSync } from '../../lib/sync';
+import { userIdFromToken } from '../../lib/jwt';
+import { useAuthStore } from '../../state/auth';
 
 const PROBLEMS = ['Cough / breathing', 'Diarrhoea', 'Fever', 'Injury', 'Cold exposure'];
 const AGE_UNITS = ['Years', 'Months'] as const;
@@ -42,6 +44,7 @@ function NewCase() {
       await database.write(async () => {
         await database.get<ChwCaseModel>('chw_cases').create((rec) => {
           rec.clientCaseId = Crypto.randomUUID();
+          rec.ownerId = userIdFromToken(useAuthStore.getState().token) ?? undefined;
           rec.capturedAt = new Date().toISOString();
           rec.payload = { age: `${ageNumber} ${ageUnit.toLowerCase()}`, sex, problem };
           rec.outcome = outcome;
