@@ -12,7 +12,7 @@ import { useApp } from '../../../state/app';
 import { database } from '../../../lib/db';
 import { AlertModel } from '../../../lib/db/models/AlertModel';
 import { markAlertRead } from '../../../lib/alert-state';
-import { localizeDigits } from '../../../lib/i18n';
+import { formatAlertWindow } from '../../../lib/format';
 
 function AlertDetail({ alerts }: { alerts: AlertModel[] }) {
   const t = useTheme();
@@ -41,8 +41,8 @@ function AlertDetail({ alerts }: { alerts: AlertModel[] }) {
 
   const facts: [string, string][] = [];
   if (alert.downstreamSummary) facts.push([tr('alert.area'), alert.downstreamSummary]);
-  const window = [alert.windowStart, alert.windowEnd].filter(Boolean).join(' – ');
-  if (window) facts.push([tr('alert.window'), localizeDigits(window, lang)]);
+  const window = formatAlertWindow(alert.windowStart, alert.windowEnd, lang);
+  if (window) facts.push([tr('alert.window'), window]);
 
   return (
     <Chromed title={tr('alert.title')} sub={alert.downstreamSummary ?? undefined} back>
