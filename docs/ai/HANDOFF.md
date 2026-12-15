@@ -3,7 +3,7 @@ Session: mobile-app-audit + open-issue review  Model: claude-sonnet-5-5  Branch:
 Prior session archived: docs/ai/sessions/2026-11-30-urdu-rtl-public-path-handoff.md
 
 ## State
-`main` is at 0ff5ae0 (#14, the two-row app bar, merged). There were no open PRs before this session. Three independent PRs now exist; this file is identical on all three on purpose, so they merge in any order without a conflict on it.
+`main` is at 0ff5ae0 (#14, the two-row app bar, merged). There were no open PRs before this session. Four independent PRs now exist. #15, #16 and #17 carry an identical copy of the first part of this file. This branch (`fix/real-last-synced-time`) adds one table row and the issue review at the bottom, so whichever lands second needs a trivial HANDOFF.md merge: keep both.
 
 | Branch | What it does |
 |---|---|
