@@ -3,7 +3,7 @@ Session: mobile-app-audit  Model: claude-sonnet-5-5  Branch: three focused branc
 Prior session archived: docs/ai/sessions/2026-11-30-urdu-rtl-public-path-handoff.md
 
 ## State
-`main` is at f3a2c8f (#14 merged). There were no open PRs before this session. Three independent PRs now exist; this file is identical on all three on purpose, so they merge in any order without a conflict on it.
+`main` is at 0ff5ae0 (#14, the two-row app bar, merged). There were no open PRs before this session. Three independent PRs now exist; this file is identical on all three on purpose, so they merge in any order without a conflict on it.
 
 | Branch | What it does |
 |---|---|

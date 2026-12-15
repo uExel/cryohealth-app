@@ -51,7 +51,7 @@ Semantic names only in component code: `color.accent`, `color.tier.high`. Never 
 Every component below exists in `CryoHealth Screen.dc.html`. Match the geometry, not just the colours.
 
 ### AppBar
-Height 56, bottom 2px rule. Left: two-line title — `title3` over `label` in `muted`. Right: language toggle (44 min, outlined) and **SOS** (44 min, solid `tier.critical`, phone icon + "SOS"). SOS is present on every chromed screen; it opens the emergency sheet.
+An action row at least 56 high, then a full-width title band, with a 2px rule under both. In the action row the logo (or the back button on sub-screens) sits at the start. The settings button, the language toggle (44 min, outlined) and **SOS** (44 min, solid `tier.critical`, phone icon + "SOS") sit at the end. The title band holds `title3` over `label` in `muted`. It wraps and is never truncated. SOS is present on every chromed screen; it opens the emergency sheet.
 
 ### SyncBanner
 Full-width strip, 7/14 padding, below the app bar. Four states — bg / fg / text:
