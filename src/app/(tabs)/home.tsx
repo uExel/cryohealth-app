@@ -15,6 +15,8 @@ import { LakeModel } from '../../lib/db/models/LakeModel';
 import { AlertModel } from '../../lib/db/models/AlertModel';
 import { ChwCaseModel } from '../../lib/db/models/ChwCaseModel';
 import { relativeTime, tierLabel } from '../../lib/format';
+import { userIdFromToken } from '../../lib/jwt';
+import { useAuthStore } from '../../state/auth';
 
 const TIER_RANK: Record<Tier, number> = { critical: 0, high: 1, watch: 2, normal: 3 };
 const byRank = (a: LakeModel, b: LakeModel) => TIER_RANK[a.tier] - TIER_RANK[b.tier];
@@ -34,6 +36,10 @@ function Home({
   const { mode, lang, tr } = useApp();
   const ur = lang === 'ur';
   const refreshControl = useSyncRefresh();
+  // Cases another health worker saved on this phone wait for their own login, so they are not
+  // this user's queue (see sync.ts pushQueuedCases).
+  const me = userIdFromToken(useAuthStore((st) => st.token));
+  const myQueued = queuedCases.filter((c) => !me || !c.ownerId || c.ownerId === me);
 
   if (lakes.length === 0) {
     return (
@@ -80,7 +86,7 @@ function Home({
             <SectionLabel>{tr('home.queue')}</SectionLabel>
             <View style={{ paddingHorizontal: t.space.lg }}>
               <Text style={s.title3}>
-                {tr(queuedCases.length === 1 ? 'home.queueOne' : 'home.queueMany', { n: queuedCases.length })}
+                {tr(myQueued.length === 1 ? 'home.queueOne' : 'home.queueMany', { n: myQueued.length })}
               </Text>
               <Text style={[s.callout, { marginTop: 4 }]}>{tr('home.queueNote')}</Text>
               <View style={{ marginVertical: t.space.lg }}>

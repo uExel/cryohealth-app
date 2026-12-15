@@ -13,9 +13,21 @@ import {
  *  for its own numeric timestamp (cryohealth-app#6). Migrations can't drop columns, so the
  *  old one stays in SQLite unread; the next pull sync fills the new one.
  *  v4 -> v5: new `alert_reads` table (which alerts the user has opened). Locally authored,
- *  so unlike the caches it is never wiped by a pull. Starts empty (everything unread). */
+ *  so unlike the caches it is never wiped by a pull. Starts empty (everything unread).
+ *  v5 -> v6: `chw_cases.owner_id`, the JWT `sub` of the health worker who saved the case, so a
+ *  case is only pushed by that account. Optional: existing rows stay empty and keep being
+ *  pushed by whoever signs in, as before. */
 export const migrations = schemaMigrations({
   migrations: [
+    {
+      toVersion: 6,
+      steps: [
+        addColumns({
+          table: "chw_cases",
+          columns: [{ name: "owner_id", type: "string", isOptional: true }],
+        }),
+      ],
+    },
     {
       toVersion: 5,
       steps: [

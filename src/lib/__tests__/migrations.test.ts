@@ -23,3 +23,15 @@ describe("WatermelonDB migrations", () => {
     expect(step.schema.columnArray).toEqual(schema.tables.alert_reads.columnArray);
   });
 });
+
+describe("chw_cases.owner_id (v6)", () => {
+  it("is added by the v6 migration exactly as the schema defines it", () => {
+    const v6 = migrations.sortedMigrations.find((m) => m.toVersion === 6);
+    const step = v6?.steps.find((st) => st.type === "add_columns");
+    if (!step || step.type !== "add_columns") throw new Error("v6 has no add_columns step");
+    expect(step.table).toBe("chw_cases");
+    const owner = schema.tables.chw_cases.columns.owner_id;
+    expect(owner).toEqual({ name: "owner_id", type: "string", isOptional: true });
+    expect(step.columns).toEqual([owner]);
+  });
+});

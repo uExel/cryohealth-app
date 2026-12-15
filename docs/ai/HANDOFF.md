@@ -1,9 +1,9 @@
 # HANDOFF — CryoHealth-app — 2026-12-15
-Session: mobile-app-audit + open-issue review  Model: claude-sonnet-5-5  Branch: four focused branches (see State)  Goal: audit the app, review issues #1 #2 #3 #5, fix verified bugs  Task: #1 (last-synced criterion)
+Session: mobile-app-audit + open-issue review  Model: claude-sonnet-5-5  Branch: fix/real-last-synced-time (PRs #15-#17 already merged)  Goal: audit the app, review issues #1 #2 #3 #5, fix verified bugs  Task: #1 (last-synced criterion)
 Prior session archived: docs/ai/sessions/2026-11-30-urdu-rtl-public-path-handoff.md
 
 ## State
-`main` is at 0ff5ae0 (#14, the two-row app bar, merged). There were no open PRs before this session. Four independent PRs now exist. #15, #16 and #17 carry an identical copy of the first part of this file. This branch (`fix/real-last-synced-time`) adds one table row and the issue review at the bottom, so whichever lands second needs a trivial HANDOFF.md merge: keep both.
+`main` is at 0b7132e: PRs #15 (alert window local time), #16 (case owner, schema v6) and #17 (CI) are merged. This branch is the fourth PR, #18 (last-synced time).
 
 | Branch | What it does |
 |---|---|
