@@ -9,6 +9,7 @@ Prior session archived: docs/ai/sessions/2026-11-30-urdu-rtl-public-path-handoff
 |---|---|
 | `fix/alert-window-local-time` | An alert's impact window was printed as raw UTC timestamps (`2026-12-15T08:00:00.000Z – ...`) on the alert detail and the CRITICAL screen. It now shows local time in the app's language and digits (`15 Dec, 13:00 – 19:00`). Month names added to `strings.ts` (English and Urdu). |
 | `fix/chw-case-owner` | A queued CHW case had no owner, and sign out only clears the token, so the next health worker to sign in on the same phone pushed the previous worker's cases under their own account. Cases now record their owner (JWT `sub`, schema v6) and only that account pushes them. The home screen's "cases waiting" count shows only the signed-in worker's. |
+| `fix/real-last-synced-time` | Issue #1 asks for "last synced" to always be visible. Nothing showed it: the Map tab said "Tiers current as of last sync" but displayed the server data age (live: 30 days old right after a sync), and the Alerts tab showed when the newest alert was issued. Now a persisted time of the last successful lakes+alerts pull is shown on both, "Not synced yet" before the first. |
 | `ci/typecheck-lint-test` | Nothing ran `tsc`, lint or Jest in CI. Adds a `ci` workflow (Node 22: `npm ci`, typecheck, lint, `jest --ci`). |
 
 ## Done this session
