@@ -12,8 +12,7 @@ import { useStyles } from '../design/styles';
 import { criticalStatusBarStyle } from '../design/system-bars';
 import { useTheme } from '../design/theme';
 import { useApp } from '../state/app';
-import { tierLabel } from '../lib/format';
-import { localizeDigits } from '../lib/i18n';
+import { formatAlertWindow, tierLabel } from '../lib/format';
 import { database } from '../lib/db';
 import { AlertModel } from '../lib/db/models/AlertModel';
 
@@ -33,8 +32,8 @@ function Critical({ alerts }: { alerts: AlertModel[] }) {
 
   const rows: [string, string][] = [];
   if (alert?.downstreamSummary) rows.push([tr('critical.where'), alert.downstreamSummary]);
-  const window = [alert?.windowStart, alert?.windowEnd].filter(Boolean).join(' – ');
-  if (window) rows.push([tr('critical.when'), localizeDigits(window, lang)]);
+  const window = formatAlertWindow(alert?.windowStart, alert?.windowEnd, lang);
+  if (window) rows.push([tr('critical.when'), window]);
   if (alert?.chips?.length) rows.push([tr('critical.take'), alert.chips.join(tr('common.separator'))]);
 
   useEffect(() => {
