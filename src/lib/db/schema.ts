@@ -4,7 +4,7 @@ import { appSchema, tableSchema } from "@nozbe/watermelondb";
  *  replaced on each pull sync; `chw_cases` is the only locally-authored table (queued
  *  until pushed). */
 export const schema = appSchema({
-  version: 5,
+  version: 6,
   tables: [
     tableSchema({
       name: "lakes",
@@ -48,6 +48,9 @@ export const schema = appSchema({
       name: "chw_cases",
       columns: [
         { name: "client_case_id", type: "string", isIndexed: true },
+        // The signed-in user (JWT `sub`) who wrote the case. Optional: cases saved before this
+        // column existed have none, and are pushed by whoever signs in, as they always were.
+        { name: "owner_id", type: "string", isOptional: true },
         { name: "captured_at", type: "string" },
         { name: "payload_json", type: "string" },
         { name: "outcome", type: "string", isOptional: true },

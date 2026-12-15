@@ -12,6 +12,8 @@ export class ChwCaseModel extends Model {
   static table = 'chw_cases';
 
   @field('client_case_id') clientCaseId: string;
+  /** JWT `sub` of the health worker who saved it; a case is only pushed by that account. */
+  @field('owner_id') ownerId?: string;
   @field('captured_at') capturedAt: string;
   @json('payload_json', sanitizePayload) payload: Record<string, unknown>;
   @field('outcome') outcome?: string;
